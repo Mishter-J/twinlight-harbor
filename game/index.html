@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinlight Harbor — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div id="brand">
+      <h1>Twinlight Harbor</h1>
+      <p id="tagline">Spot the difference &middot; click either picture</p>
+    </div>
+    <div class="stat" id="levelStat"><span class="statLabel">Scene</span><strong id="levelName">Harbor Dawn</strong></div>
+    <div class="stat big" id="remainStat"><span class="statLabel">Differences remain</span><strong><span id="remainCount">7</span><small id="foundCount">0 found</small></strong></div>
+    <div class="stat" id="timerStat"><span class="statLabel">Time</span><strong id="timerText">2:30</strong><div id="timerBar"><div id="timerFill"></div></div></div>
+    <div class="stat" id="scoreStat"><span class="statLabel">Score</span><strong id="scoreText">0</strong><small id="streakText"></small></div>
+    <div id="controls">
+      <button id="hintBtn" type="button">Hint <kbd>H</kbd></button>
+      <button id="pauseBtn" type="button">Pause <kbd>P</kbd></button>
+      <button id="restartBtn" type="button">Restart <kbd>R</kbd></button>
+    </div>
+  </header>
+
+  <section id="stage">
+    <figure class="panelWrap">
+      <figcaption>Original</figcaption>
+      <canvas id="leftCanvas" width="800" height="600" aria-label="Original picture"></canvas>
+    </figure>
+    <figure class="panelWrap">
+      <figcaption>Twin &mdash; something changed</figcaption>
+      <canvas id="rightCanvas" width="800" height="600" aria-label="Twin picture with differences"></canvas>
+    </figure>
+    <div id="overlay">
+      <div id="overlayCard">
+        <p id="overlayKicker">A tiny hunt in six scenes</p>
+        <h2 id="overlayTitle">Two pictures. One is lying.</h2>
+        <p id="overlayBody">Find every change before the light runs out. A wrong click costs 5 seconds. Hints cost points and need time to recharge.</p>
+        <div id="levelPicker" role="group" aria-label="Choose a scene"></div>
+        <button id="overlayBtn" type="button">Start hunting</button>
+        <p id="overlayKeys">Mouse: click a difference &middot; Arrows + Enter: keyboard hunt &middot; H hint &middot; P pause</p>
+      </div>
+    </div>
+    <div id="toast" aria-live="polite"></div>
+  </section>
+
+  <footer id="footbar">
+    <div id="pips" aria-label="Found differences"></div>
+    <p id="message">Compare the harbor twins — flags, sails, windows, gulls and lanterns all like to wander.</p>
+    <p id="mistakes">Mistakes: 0 &middot; -5s each</p>
+  </footer>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
